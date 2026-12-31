@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Battle Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">✕ TIC TAC <span>ARENA</span> ○</div>
+    <div class="wallet">🪙 <span id="coins">250</span></div>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+
+        <div class="hero">
+            <h1>READY. SET. <span>PLAY!</span></h1>
+            <p>Challenge your friends or battle players around the world.</p>
+        </div>
+
+        <h2>Choose Your Battle</h2>
+
+        <div class="modes">
+
+            <div class="card">
+                <div class="emoji">⚡</div>
+                <h3>Offline Mode</h3>
+                <p>Two players on one device.</p>
+                <button onclick="startOffline()">Play Now</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🌍</div>
+                <h3>World Match</h3>
+                <p>Play against random players.</p>
+                <button onclick="startOnline()">Find Player</button>
+            </div>
+
+            <div class="card">
+                <div class="emoji">💜</div>
+                <h3>Friends</h3>
+                <p>Add friends and give nicknames.</p>
+                <button onclick="showPage('friends')">My Friends</button>
+            </div>
+
+        </div>
+
+        <h2>Explore Skins</h2>
+        <button onclick="showPage('shop')">🛍 Open Skin Shop</button>
+
+    </section>
+
+    <!-- GAME PAGE -->
+    <section id="game" class="page">
+
+        <button class="back" onclick="showPage('home')">← Home</button>
+
+        <h1>TIC TAC <span>ARENA</span></h1>
+
+        <div class="players">
+            <div id="player1">✕ Player 1</div>
+            <div>VS</div>
+            <div id="player2">○ Player 2</div>
+        </div>
+
+        <h2 id="turn">Player 1's Turn</h2>
+
+        <div class="board" id="board">
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+        </div>
+
+        <h3 id="result"></h3>
+
+        <button onclick="resetGame()">↻ Play Again</button>
+
+    </section>
+
+    <!-- FRIENDS PAGE -->
+    <section id="friends" class="page">
+
+        <button class="back" onclick="showPage('home')">← Home</button>
+
+        <h1>My <span>Friends</span></h1>
+
+        <input id="friendName" placeholder="Friend's real name">
+        <input id="nickname" placeholder="Give a nickname">
+
+        <button onclick="addFriend()">+ Add Friend</button>
+
+        <div id="friendList"></div>
+
+    </section>
+
+    <!-- SHOP PAGE -->
+    <section id="shop" class="page">
+
+        <button class="back" onclick="showPage('home')">← Home</button>
+
+        <h1>Skin <span>Store</span></h1>
+
+        <p>🪙 Your coins: <span id="shopCoins">250</span></p>
+
+        <div id="skinList" class="skins"></div>
+
+        <h3>Earn coins by playing matches!</h3>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
