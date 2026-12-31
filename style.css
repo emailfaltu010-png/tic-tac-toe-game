@@ -1,251 +1,257 @@
 
-/* Basic Styling */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    background-color: #f1f8f0;
-    color: #294b32;
-    padding: 30px 15px;
+    background: #101124;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
 }
-
-/* Main Container */
-
-.container {
-    max-width: 750px;
-    margin: auto;
-}
-
-/* Header */
 
 header {
-    text-align: center;
-    padding: 25px;
-    background-color: #dff0dc;
-    border-radius: 15px;
-    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #191a35;
 }
 
-header h1 {
-    color: #347347;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #66816b;
-}
-
-/* Student Information */
-
-.student-info {
-    background-color: white;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    box-shadow: 0 3px 10px #dcebdc;
-}
-
-/* Task Input */
-
-.task-input {
-    background-color: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 10px #dcebdc;
-}
-
-.task-input h2 {
-    margin-bottom: 18px;
-    color: #347347;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #c9dfc9;
-    border-radius: 8px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #4b985c;
-}
-
-label {
-    display: block;
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-/* Buttons */
-
-button {
-    background-color: #4b985c;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 10px;
+.logo {
+    font-size: 22px;
     font-weight: bold;
+    color: #ff58a6;
+}
+
+.logo span, h1 span {
+    color: #42e8e0;
+}
+
+.wallet {
+    background: #292b4c;
+    padding: 12px 20px;
+    border-radius: 20px;
+    color: #ffe66d;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    padding: 50px 10px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff58a6;
+}
+
+.hero p {
+    color: #aaaac4;
+    line-height: 1.6;
+}
+
+h2 {
+    margin: 30px 0 20px;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #20223f;
+    border: 1px solid #35385e;
+    padding: 30px 15px;
+    border-radius: 18px;
     transition: 0.3s;
 }
 
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #42e8e0;
+    box-shadow: 0 10px 30px #42e8e020;
+}
+
+.emoji {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaaac4;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+button {
+    background: linear-gradient(120deg, #ff58a6, #ff8c76);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
 button:hover {
-    background-color: #347347;
+    transform: scale(1.04);
+    opacity: 0.9;
 }
 
-/* Message */
-
-#message {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #d14c4c;
-}
-
-/* Counter */
-
-.counter {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+.back {
+    display: block;
     margin-bottom: 25px;
+    background: #292b4c;
 }
 
-.count-box {
-    background-color: #e0f0df;
-    text-align: center;
-    padding: 18px 8px;
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 25px;
+}
+
+#player1, #player2 {
+    background: #242645;
+    padding: 14px;
     border-radius: 12px;
 }
 
-.count-box h3 {
-    color: #347347;
-    font-size: 25px;
+#turn {
+    color: #ffe66d;
+    margin: 20px;
 }
 
-.count-box p {
-    font-size: 13px;
-    margin-top: 5px;
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: min(90%, 360px);
+    margin: 25px auto;
 }
 
-/* Task Section */
-
-.task-section {
-    background-color: white;
-    padding: 25px;
+.cell {
+    aspect-ratio: 1;
+    background: #252849;
+    border: 2px solid #41456e;
     border-radius: 15px;
-    box-shadow: 0 3px 10px #dcebdc;
+    font-size: 55px;
+    font-weight: bold;
+    color: #ff58a6;
 }
 
-.task-section h2 {
-    color: #347347;
-    margin-bottom: 18px;
+.cell.o {
+    color: #42e8e0;
 }
 
-/* Individual Task Card */
+.cell.winner {
+    background: #344d49;
+    border-color: #c6f36b;
+}
 
-.task {
+input {
+    display: block;
+    width: min(100%, 350px);
+    padding: 14px;
+    margin: 15px auto;
+    background: #20223f;
+    border: 1px solid #45476a;
+    color: white;
+    border-radius: 10px;
+}
+
+#friendList {
+    margin: 25px auto;
+    max-width: 450px;
+}
+
+.friend {
+    background: #20223f;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+}
+
+.skins {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.skin {
+    background: #20223f;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.skin-symbol {
+    font-size: 40px;
     padding: 15px;
-    background-color: #f3f9f2;
-    border-left: 5px solid #75b87c;
-    border-radius: 10px;
-    margin-bottom: 12px;
 }
 
-.task-info {
-    flex: 1;
-    overflow-wrap: anywhere;
+.skin h3 {
+    margin: 10px;
 }
 
-.task-info p {
-    font-size: 13px;
-    color: #718176;
-    margin-top: 5px;
+.skin button {
+    margin-top: 12px;
+    width: 100%;
 }
 
-/* Completed Task */
-
-.task.completed {
-    opacity: 0.65;
-    border-left-color: #347347;
-}
-
-.task.completed h3 {
-    text-decoration: line-through;
-}
-
-/* Task Buttons */
-
-.complete-btn {
-    background-color: #4b985c;
-}
-
-.delete-btn {
-    background-color: #d96c6c;
-}
-
-.delete-btn:hover {
-    background-color: #b94747;
-}
-
-/* Footer */
-
-footer {
-    text-align: center;
-    margin-top: 25px;
-    color: #718176;
-    font-size: 13px;
-}
-
-/* Responsive Design */
-
-@media (max-width: 500px) {
-
-    body {
-        padding: 15px 10px;
-    }
-
-    .student-info {
+@media(max-width: 700px) {
+    .modes {
         grid-template-columns: 1fr;
     }
 
-    .counter {
-        gap: 7px;
+    .skins {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .count-box {
-        padding: 13px 5px;
-    }
-
-    .count-box p {
-        font-size: 11px;
-    }
-
-    .task {
-        flex-wrap: wrap;
-    }
-
-    .task-info {
-        min-width: 60%;
-    }
-
-    .task-section,
-    .task-input {
+    header {
         padding: 18px;
+    }
+
+    .players {
+        gap: 10px;
+        font-size: 13px;
+    }
+}
+
+@media(max-width: 400px) {
+    .skins {
+        grid-template-columns: 1fr;
     }
 }
