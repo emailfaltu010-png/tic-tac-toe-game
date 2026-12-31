@@ -4,92 +4,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Task Manager</title>
-
-    <!-- Connect CSS -->
+    <title>Tic Tac Toe - Battle Arena</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="container">
+<header>
+    <div class="logo">✕ TIC TAC <span>ARENA</span> ○</div>
+    <div class="wallet">🪙 <span id="coins">250</span></div>
+</header>
 
-        <!-- Header -->
-        <header>
-            <h1>🌿 My Task Manager</h1>
-            <p>Organize your tasks and achieve your goals!</p>
-        </header>
+<main>
 
-        <!-- Student Information -->
-        <div class="student-info">
-            <p><b>Student:</b> Vanshdeep</p>
-            <p><b>Semester:</b> 2nd</p>
-            <p><b>Date:</b> 29/12/2026</p>
-            <p><b>Marks:</b> 50</p>
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+
+        <div class="hero">
+            <h1>READY. SET. <span>PLAY!</span></h1>
+            <p>Challenge your friends or battle players around the world.</p>
         </div>
 
-        <!-- Task Input Section -->
-        <section class="task-input">
+        <h2>Choose Your Battle</h2>
 
-            <h2>Add New Task</h2>
+        <div class="modes">
 
-            <input
-                type="text"
-                id="taskInput"
-                placeholder="Enter your task..."
-            >
-
-            <label for="dueDate">Select Due Date:</label>
-
-            <input type="date" id="dueDate">
-
-            <button onclick="addTask()">+ Add Task</button>
-
-            <p id="message"></p>
-
-        </section>
-
-        <!-- Task Counter -->
-        <section class="counter">
-
-            <div class="count-box">
-                <h3 id="totalTasks">0</h3>
-                <p>Total Tasks</p>
+            <div class="card">
+                <div class="emoji">⚡</div>
+                <h3>Offline Mode</h3>
+                <p>Two players on one device.</p>
+                <button onclick="startOffline()">Play Now</button>
             </div>
 
-            <div class="count-box">
-                <h3 id="completedTasks">0</h3>
-                <p>Completed</p>
+            <div class="card">
+                <div class="emoji">🌍</div>
+                <h3>World Match</h3>
+                <p>Play against random players.</p>
+                <button onclick="startOnline()">Find Player</button>
             </div>
 
-            <div class="count-box">
-                <h3 id="remainingTasks">0</h3>
-                <p>Remaining</p>
+            <div class="card">
+                <div class="emoji">💜</div>
+                <h3>Friends</h3>
+                <p>Add friends and give nicknames.</p>
+                <button onclick="showPage('friends')">My Friends</button>
             </div>
 
-        </section>
+        </div>
 
-        <!-- Task Display Section -->
-        <section class="task-section">
+        <h2>Explore Skins</h2>
+        <button onclick="showPage('shop')">🛍 Open Skin Shop</button>
 
-            <h2>My Tasks</h2>
+    </section>
 
-            <div id="taskList">
+    <!-- GAME PAGE -->
+    <section id="game" class="page">
 
-                <!-- Tasks will appear here -->
+        <button class="back" onclick="showPage('home')">← Home</button>
 
-            </div>
+        <h1>TIC TAC <span>ARENA</span></h1>
 
-        </section>
+        <div class="players">
+            <div id="player1">✕ Player 1</div>
+            <div>VS</div>
+            <div id="player2">○ Player 2</div>
+        </div>
 
-        <footer>
-            <p>Made with 💚 by Vanshdeep</p>
-        </footer>
+        <h2 id="turn">Player 1's Turn</h2>
 
-    </div>
+        <div class="board" id="board">
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+            <button class="cell"></button>
+        </div>
 
-    <!-- Connect JavaScript -->
-    <script src="script.js"></script>
+        <h3 id="result"></h3>
 
+        <button onclick="resetGame()">↻ Play Again</button>
+
+    </section>
+
+    <!-- FRIENDS PAGE -->
+    <section id="friends" class="page">
+
+        <button class="back" onclick="showPage('home')">← Home</button>
+
+        <h1>My <span>Friends</span></h1>
+
+        <input id="friendName" placeholder="Friend's real name">
+        <input id="nickname" placeholder="Give a nickname">
+
+        <button onclick="addFriend()">+ Add Friend</button>
+
+        <div id="friendList"></div>
+
+    </section>
+
+    <!-- SHOP PAGE -->
+    <section id="shop" class="page">
+
+        <button class="back" onclick="showPage('home')">← Home</button>
+
+        <h1>Skin <span>Store</span></h1>
+
+        <p>🪙 Your coins: <span id="shopCoins">250</span></p>
+
+        <div id="skinList" class="skins"></div>
+
+        <h3>Earn coins by playing matches!</h3>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
